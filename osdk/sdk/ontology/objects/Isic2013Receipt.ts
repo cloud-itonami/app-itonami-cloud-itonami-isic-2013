@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ReactorMaintenanceRecord } from './ReactorMaintenanceRecord.js';
-import type { SafetyConcernFlag } from './SafetyConcernFlag.js';
-import type { ResinShipmentOrder } from './ResinShipmentOrder.js';
+import type { Isic2013SchemeEntry } from './Isic2013SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,35 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PolymerizationBatch {
+export namespace Isic2013Receipt {
   export type PropertyKeys =
-    | 'batchId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
-    | 'flagId'
     | 'governanceStatus'
-    | 'loggedAt'
-    | 'offSpecRate'
-    | 'polymerGrade'
-    | 'shipmentId'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'weightKg';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly reactorMaintenanceRecords: ReactorMaintenanceRecord.ObjectSet;
-    readonly resinShipmentOrders: $SingleLinkAccessor<ResinShipmentOrder>;
-    readonly safetyConcernFlags: $SingleLinkAccessor<SafetyConcernFlag>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic2013SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BatchId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly batchId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,39 +64,45 @@ export namespace PolymerizationBatch {
     /**
      *   property status: active
      *
-     *   display name: 'FlagId'
-     */
-    readonly flagId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LoggedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly loggedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OffSpecRate'
+     *   display name: 'ReceiptId'
      */
-    readonly offSpecRate: $PropType['double'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'PolymerGrade'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly polymerGrade: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShipmentId'
+     *   display name: 'RootCid'
      */
-    readonly shipmentId: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -115,41 +118,41 @@ export namespace PolymerizationBatch {
     /**
      *   property status: active
      *
-     *   display name: 'WeightKg'
+     *   display name: 'VerifiedAt'
      */
-    readonly weightKg: $PropType['double'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PolymerizationBatch, PolymerizationBatch.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic2013Receipt, Isic2013Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PolymerizationBatch.Props = keyof PolymerizationBatch.Props,
-  > = $Osdk.Instance<PolymerizationBatch, OPTIONS, K>;
+    K extends keyof Isic2013Receipt.Props = keyof Isic2013Receipt.Props,
+  > = $Osdk.Instance<Isic2013Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PolymerizationBatch.Props = keyof PolymerizationBatch.Props,
+    K extends keyof Isic2013Receipt.Props = keyof Isic2013Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PolymerizationBatch extends $ObjectTypeDefinition {
+export interface Isic2013Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PolymerizationBatch';
-  primaryKeyApiName: 'batchId';
+  apiName: 'Isic2013Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PolymerizationBatch.ObjectSet;
-    props: PolymerizationBatch.Props;
-    linksType: PolymerizationBatch.Links;
-    strictProps: PolymerizationBatch.StrictProps;
-    requiredProps: 'batchId';
-    apiName: 'PolymerizationBatch';
-    description: 'A single production batch of resin or synthetic rubber logged during polymerization or compounding.';
-    displayName: 'Polymerization Batch';
+    objectSet: Isic2013Receipt.ObjectSet;
+    props: Isic2013Receipt.Props;
+    linksType: Isic2013Receipt.Links;
+    strictProps: Isic2013Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic2013Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-2013.';
+    displayName: 'ISIC-2013 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -157,26 +160,24 @@ export interface PolymerizationBatch extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      reactorMaintenanceRecords: $ObjectMetadata.Link<ReactorMaintenanceRecord, true>;
-      resinShipmentOrders: $ObjectMetadata.Link<ResinShipmentOrder, false>;
-      safetyConcernFlags: $ObjectMetadata.Link<SafetyConcernFlag, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic2013SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'batchId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BatchId'
+       *   display name: 'CanonicalTargetId'
        */
-      batchId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,39 +199,45 @@ export interface PolymerizationBatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FlagId'
-       */
-      flagId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LoggedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      loggedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OffSpecRate'
+       *   display name: 'ReceiptId'
        */
-      offSpecRate: $PropertyDef<'double', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PolymerGrade'
+       *   display name: 'RepositoryAnchorId'
        */
-      polymerGrade: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShipmentId'
+       *   display name: 'RootCid'
        */
-      shipmentId: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,25 +253,25 @@ export interface PolymerizationBatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'WeightKg'
+       *   display name: 'VerifiedAt'
        */
-      weightKg: $PropertyDef<'double', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.PolymerizationBatch';
+    rid: 'ri.Isic2013Receipt';
     status: 'ACTIVE';
-    titleProperty: 'batchId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PolymerizationBatch = {
+export const Isic2013Receipt = {
   type: 'object',
-  apiName: 'PolymerizationBatch',
+  apiName: 'Isic2013Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'batchId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PolymerizationBatch',
+    rid: 'ri.Isic2013Receipt',
   },
-} satisfies PolymerizationBatch & { internalDoNotUseMetadata: { rid: string } } as PolymerizationBatch;
+} satisfies Isic2013Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic2013Receipt;
